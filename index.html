@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d32">
+  <title>Christmas Photo Booth</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="christmas/themes.css">
+  <script>
+    const requestedDesign = new URLSearchParams(location.search).get('design');
+    const editions = {
+      postcard: ['Christmas Postcard', '#fff5dc'],
+      midnight: ['Midnight Snow', '#0c2039'],
+      candy: ['Candy Cane', '#a21623']
+    };
+    const design = Object.hasOwn(editions, requestedDesign) ? requestedDesign : 'postcard';
+    document.documentElement.dataset.design = design;
+    document.title += ' | ' + editions[design][0];
+    document.querySelector('meta[name=theme-color]').content = editions[design][1];
+  </script>
+</head>
+<body>
+  <header class="masthead"><span aria-hidden="true">✦</span> <span id="event-title"></span> <span aria-hidden="true">✦</span></header>
+  <main>
+    <section id="welcome" aria-labelledby="welcome-heading">
+      <div class="welcome-art" aria-hidden="true">
+        <div class="postcard postcard-back"><span>✧</span></div>
+        <div class="postcard postcard-front"><span>✦</span><i></i><i></i><i></i></div>
+      </div>
+      <template id="postcard">
+        <img class="art" src="christmas/postcard.webp" width="1586" height="992" fetchpriority="high" alt="">
+        <img class="art village" src="christmas/postcard.webp" width="1586" height="992" fetchpriority="high" alt="">
+      </template>
+      <template id="midnight">
+        <img class="art" src="christmas/midnight.webp" width="1254" height="1254" fetchpriority="high" alt="A snow globe with a village under a golden star">
+      </template>
+      <template id="candy">
+        <img class="art" src="christmas/candy.webp" width="1254" height="1254" fetchpriority="high" alt="An instant camera wearing a Santa hat and flashing a peace sign">
+      </template>
+      <script>
+        const artwork = document.getElementById(document.documentElement.dataset.design);
+        if (artwork) document.currentScript.before(artwork.content);
+      </script>
+      <div class="invitation">
+        <h1 id="welcome-heading" tabindex="-1"><span>Christmas</span><br>Photo Booth</h1>
+        <p id="count-label">Pick how many photos to take.</p>
+        <div class="options count-options" aria-labelledby="count-label" role="group">
+          <button type="button" data-count="3" aria-pressed="true">3 photos</button>
+          <button type="button" data-count="4" aria-pressed="false">4 photos</button>
+        </div>
+        <button type="button" class="primary" id="open">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" hidden>
+            <path d="M3 6.5h4L9 4h6l2 2.5h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1Z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+          Open camera
+        </button>
+        <p class="privacy">Photos stay on your device.</p>
+      </div>
+    </section>
+
+    <section id="capture" aria-labelledby="capture-heading" hidden>
+      <div class="capture-header">
+        <h1 id="capture-heading" tabindex="-1" aria-live="polite">Photo <em id="pose">1</em> of <span id="total">3</span></h1>
+        <div class="count-picker" aria-label="Number of photos" role="group">
+          <button type="button" data-count="3" aria-pressed="true">3 photos</button>
+          <button type="button" data-count="4" aria-pressed="false">4 photos</button>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="viewfinder">
+          <video id="video" width="640" height="512" muted autoplay playsinline aria-label="Live camera preview"></video>
+          <span id="countdown" aria-live="polite"></span>
+          <span id="flash" aria-hidden="true"></span>
+          <span id="confirmation" role="status"></span>
+        </div>
+        <div class="tray" id="tray">
+          <canvas id="strip" role="img" aria-label="Live photo strip"></canvas>
+        </div>
+      </div>
+      <div id="capture-templates" class="template-options" role="group" aria-label="Choose a template"></div>
+      <div class="capture-actions">
+        <button type="button" class="primary" id="shoot" disabled>Start countdown</button>
+        <button type="button" class="primary" id="retry" hidden>Try again</button>
+        <button type="button" id="sound" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d="M11 4 5 9H2v6h3l6 5Z"/>
+            <path d="M15 8q4 4 0 8 M18 4q8 8 0 16"/>
+          </svg>
+          <span>Sound on</span>
+        </button>
+      </div>
+      <p id="camera-status" role="status"></p>
+      <button type="button" class="text-button" id="back">← Back</button>
+    </section>
+
+    <section id="studio" aria-labelledby="studio-heading" hidden>
+      <h1 id="studio-heading" tabindex="-1">Make it yours</h1>
+      <div class="studio-layout">
+        <div class="preview" id="preview">
+          <canvas id="story" width="1080" height="1920" role="img"
+            aria-label="Instagram Story preview with two tilted photo strips" hidden></canvas>
+        </div>
+        <div class="controls">
+          <h2 id="format-label">Export format</h2>
+          <div id="formats" class="options" role="group" aria-labelledby="format-label">
+            <button type="button" data-format="strip" aria-pressed="true">Photo strip</button>
+            <button type="button" data-format="story" aria-pressed="false">Instagram Story</button>
+          </div>
+          <h2 id="filter-label">Filter</h2>
+          <div id="filters" class="options" role="group" aria-labelledby="filter-label"></div>
+          <h2 id="template-label">Template</h2>
+          <div id="templates" class="options" role="group" aria-labelledby="template-label"></div>
+          <div class="save-actions">
+            <a class="primary disabled" id="download" aria-disabled="true" download="christmas-photo-strip.png">Download PNG</a>
+            <button type="button" id="share" hidden>Save to Photos</button>
+          </div>
+          <p id="save-status" role="status"></p>
+          <button type="button" class="text-button" id="retake">← Retake photos</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="event-date" hidden></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

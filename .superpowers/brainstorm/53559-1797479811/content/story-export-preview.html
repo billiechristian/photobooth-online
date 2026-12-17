@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Story layouts | Christmas Photo Booth</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Booth;src:url(/files/dm-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Booth;src:url(/files/dm-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Pen;src:url(/files/great-vibes-latin-400-normal.woff2)}
+@font-face{font-family:Night;src:url(/files/cormorant-garamond-latin-600-normal.woff2);font-weight:600}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1e9;color:#143d34;font:500 16px/1.4 Booth,sans-serif}
+main,header,footer{width:min(94%,1120px);margin:auto}
+header {display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 0}
+h1{font:700 clamp(1.6rem,2.5vw,2.15rem)/1.15 Georgia,serif;letter-spacing:-.035em;margin:0}
+p{margin:5px 0 0;font-size:.9rem}
+.settings{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+label{display:grid;gap:3px;font-weight:700;font-size:.83rem}
+select,button{cursor:pointer;color:inherit;font:inherit;min-height:44px}
+select{background:#fffdf7;border-radius:6px;border:1px solid #7a8478;padding:0 10px;font-size:.9rem}
+button{display:block;background:transparent;border:0;padding:0;text-align:left;min-width:0}
+button:focus-visible,select:focus-visible{outline:3px solid #97231c;outline-offset:5px}
+select:hover{border-color:#133b2f}
+button:hover strong{text-decoration:underline}
+button:active,select:active{opacity:.82}
+.cards{display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.3vw,38px);width:min(100%,760px);margin:auto}
+canvas{display:block;width:100%;height:auto;aspect-ratio:9/16;box-shadow:0 3px 9px #3b2a1b1c}
+strong{display:block;font-size:1.05rem;margin-top:14px}
+button span{display:block;font-size:.88rem;margin-top:3px;color:#42574d}
+.selected canvas{outline:4px solid #165b40;outline-offset:3px}
+.selected strong::after{content:"  ✓"}
+footer{margin-top:16px;text-align:center;padding:12px 0 18px;border-top:1px solid #c9c9ba;font-size:.9rem}
+@media(max-width:520px){.cards{grid-template-columns:1fr;gap:32px;width:min(94%,360px)}header{justify-content:center} .settings{gap:8px;justify-content:center}select{padding:0 5px}.settings label{min-width:0}header p{text-align:center}h1{text-align:center}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Christmas Story themes</h1><p>Two matching strips in one 1080 × 1920 picture.</p></div>
+  <div class="settings">
+    <label>Photos<select id="count"><option>3</option><option>4</option></select></label>
+    <label>Template<select id="template"><option>Nordic Noel</option><option>Candy Cane</option><option>Midnight Snow</option></select></label>
+    <label>Filter<select id="filter"><option>Candlelight</option><option>Retro Film</option><option>Black &amp; White</option><option>Contrast</option></select></label>
+  </div>
+</header>
+<main>
+  <div class="cards">
+    <button data-choice="A" aria-pressed="false"><canvas width="1080" height="1920" aria-label="Tilted photo strips on a perforated paper mount over red tartan"></canvas><strong>A. Tartan Postcard</strong><span>Red plaid and a postage-stamp border.</span></button>
+    <button data-choice="B" aria-pressed="false"><canvas width="1080" height="1920" aria-label="Tilted photo strips in a burgundy and cream card with a red bow"></canvas><strong>B. Burgundy &amp; Bow</strong><span>Wine-red paper, a cream mount and a velvet bow.</span></button>
+  </div>
+</main>
+<footer><span role="status" id="status">Loading sample photos…</span> These previews use sample photos.</footer>
+<script type="module">
+import { renderStory } from '/files/story.js';
+import { renderStrip } from '/files/strip.js';
+
+const find = id => document.getElementById(id);
+const status = find('status');
+const strip = document.createElement('canvas');
+const contexts = [...document.querySelectorAll('canvas')].map(c => c.getContext('2d'));
+const image = async name => {
+  const item = new Image();
+  item.src = '/files/' + name;
+  await item.decode();
+  return item;
+};
+async function setup(){
+  const samples = await Promise.all(['sample-0.jpg','sample-1.jpg','sample-2.jpg'].map(image));
+  await Promise.all([document.fonts.load('116px Pen'), document.fonts.load('600 72px Night')]);
+  const photos = [...samples,samples[0]].map((img,i)=>{
+    const canvas=document.createElement('canvas');
+    canvas.width=640;
+    canvas.height=512;
+    const w=Math.min(img.width, img.height*1.25)*(i===3?.82:1);
+    canvas.getContext('2d').drawImage(img,(img.width-w)/2,(img.height-w*.8)/2,w,w*.8,0,0,640,512);
+    return canvas;
+  });
+  function paint(){
+    const n=Number(find('count').value);
+    renderStrip(strip, photos.slice(0,n), find('filter').value, find('template').value);
+    const template = find('template').value;
+    const [tartan, burgundy] = contexts;
+    renderStory(tartan.canvas, strip, template, n, 'tartan');
+    renderStory(burgundy.canvas, strip, template, n, 'burgundy');
+  }
+  paint();
+  for (const control of document.querySelectorAll('select')) control.onchange=paint;
+  status.textContent='Select a theme to mark your favorite.';
+  for(const button of document.querySelectorAll('button')) button.onclick=()=>{
+    window.toggleSelect(button);
+    status.textContent=button.querySelector('strong').textContent+' selected.';
+  };
+}
+setup().catch(error=>{status.textContent='Could not load the examples. Reload this page to try again.';console.error(error)});
+</script>
+</body>
+</html>

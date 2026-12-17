@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Photo Booth · Reference spacing</title>
+<style>
+*{box-sizing:border-box}
+:root{--green:#143e32;--wine:#97363e;--paper:#fcf7ef;--gold:#dcbd84;color:var(--green);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;background:#eee8df}
+button{color:inherit;font:inherit;font-weight:600;cursor:pointer;border:none;background:none;min-height:42px;touch-action:manipulation}
+button:focus-visible{outline:3px solid #be8636;outline-offset:3px}
+button[disabled]{cursor:default}
+button:hover:enabled{filter:brightness(.94)}
+#page{container-type:inline-size;background:var(--paper);min-height:100svh; margin:auto}
+#page.narrow{max-width:390px;box-shadow:0 0 34px #4e463216}
+header{background:var(--green);color:#fff4e2;display:flex;align-items:center;justify-content:center;gap:18px;text-align:center;letter-spacing:.16em;text-transform:uppercase;font-weight:650;font-size:12px;padding:18px 12px;border-bottom:2px solid var(--gold)}
+header b{font-size:17px;color:var(--gold)}
+main{width:min(800px,93%,calc(149svh - 392px));min-width:min(530px,93%);margin:auto;padding:clamp(16px,3.2vh,36px) 0 18px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font:normal clamp(34px,6cqw,54px)/1.15 Georgia,serif;letter-spacing:-.044em;margin:0}
+h1 em{color:var(--wine)}
+#choices{border:1px solid #dfd6c7;border-radius:40px;background:#f6eee3;padding:3px;display:flex}
+#choices button{border-radius:32px;padding:0 18px;min-height:36px;font-size:14px}
+#choices [aria-pressed=true]{background:var(--green);color:white}
+.stage{display:grid;grid-template-columns:1fr 24%;gap:clamp(10px,3cqw,24px);margin:20px auto 22px;align-items:center}
+#camera{position:relative;aspect-ratio:5/4;overflow:hidden;border-radius:18px;box-shadow:0 3px 14px #52312219;background:#352514}
+#camera img,.slot img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transform:var(--pose);transition:transform .45s}
+#camera:before,#camera:after{content:'';position:absolute;inset:5%;z-index:1;pointer-events:none;--line:linear-gradient(#fffc,#fffc);background:var(--line) left top,var(--line) right top,var(--line) left bottom,var(--line) right bottom;background-repeat:no-repeat;background-size:6% 2px}
+#camera:after{background-size:2px 8%}
+#timer,#flash{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(70px,13cqw,156px);font-weight:700;color:white;text-shadow:0 3px 30px #20130099;z-index:2}
+#flash{background:white;opacity:0}
+#cue{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);background:#113c31eb;color:white;padding:9px 16px;border-radius:40px;white-space:nowrap;font-weight:600;font-size:clamp(12px,2.4cqw,16px)}
+#cue:empty{display:none}
+#tray{position:relative;align-self:stretch;display:flex;align-items:center;justify-content:center;background:#ece1d1;border-radius:18px;background-image:radial-gradient(#c2a8875c .8px, transparent 1px);background-size:8px 8px}
+#strip{height:92%;position:absolute;cursor:zoom-in}
+.paper{aspect-ratio:800/2540;display:flex;flex-direction:column;container-type:inline-size;box-shadow:1px 3px 9px #4d291b35;outline:1px solid var(--accent);outline-offset:-3px;background:var(--bg);color:var(--ink);align-items:center;justify-content:center}
+.paper strong{font:600 5.4cqw/41.375cqw Georgia;white-space:nowrap}
+.paper small{line-height:10.75cqw;font-size:4.5cqw;color:var(--accent);letter-spacing:.2em}
+.slot{overflow:hidden;position:relative;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 10%,var(--bg));aspect-ratio:5/4;width:80%;font:italic 16cqw Georgia}
+.slot+.slot{margin-top:3.125cqw}
+.slot.active{outline:2px solid var(--accent);outline-offset:-2px}
+.slot img{transition:none}
+#styles{display:flex;gap:10px}
+#styles button{display:flex;gap:11px;align-items:center;justify-content:center;border:1px solid #ddd4c5;border-radius:12px;background:#fffcf7;flex:1;min-height:54px;font-size:14px;padding:6px}
+#styles button[aria-pressed=true]{box-shadow:0 0 0 1px var(--green);border-color:var(--green);background:#f0f3eb}
+.swatch{width:24px;height:30px;border-radius:3px;color:var(--ink);background:var(--bg);border:1px solid #201f1a22;display:grid;place-items:center}
+#styles button[aria-pressed=true]:after{content:'✓';font-size:14px}
+.actions{display:flex;justify-content:center;align-items:center;gap:16px;margin:22px auto 0}
+#start{border-radius:32px;min-height:54px;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 28px;background:var(--green);color:#fff9ec;font-size:17px}
+#start i{display:block;height:22px;width:22px;border-radius:50%;border:2px solid var(--green);outline:1px solid white;background:#fdf8ea}
+#sound{font-size:14px;display:flex;align-items:center;gap:6px}
+#sound svg{width:20px}
+#sound[aria-pressed=false] path:last-child{display:none}
+aside{display:flex;gap:18px;justify-content:center;align-items:center;color:#6b665d;font-size:12px;line-height:1.5;margin-top:18px}
+aside button{font-size:12px;text-decoration:underline;min-height:30px}
+a{color:inherit}
+@media(max-width:620px){#size{display:none}}
+@container(max-width:620px){
+  header{font-size:10px;letter-spacing:.1em;gap:9px;padding:14px 8px}
+  main{padding-top:30px;width:94%;min-width:0}
+  #choices button{font-size:12px;padding:0 9px}
+  .stage{grid-template-columns:1fr 23%;margin:22px 0;gap:8px}
+  #camera,#tray{border-radius:10px}
+  h1{font-size:clamp(23px,7.6cqw,36px)}
+  #styles{gap:7px}
+  #styles button{font-size:clamp(10px,3.1cqw,14px);flex-direction:column;gap:8px;position:relative;padding:12px 2px}
+  #styles button[aria-pressed=true]:after{position:absolute;top:6px;right:7px}
+  #start{font-size:15px;padding:12px 20px}
+  .actions{gap:7px}
+  #sound{font-size:12px}
+  #strip{outline-offset:-1.5px}
+  aside{flex-wrap:wrap;gap:4px 12px;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){#camera img{transition:none}}
+#detail{border:0;border-radius:16px;background:#eee4d4;padding:20px 28px 8px;text-align:center;color:inherit;max-width:94vw}
+#detail::backdrop{background:#0a211ecc}
+#sample .paper{height:min(78svh,170vw);outline-offset:-5px;margin:auto}
+#detail form{margin-top:6px}
+#sample .slot{outline:0}
+#detail button{text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="page">
+<header><b>✦</b>GRII GS BSD Christmas 2026<b>✦</b></header>
+<main>
+<div class="row">
+<h1 id="number" aria-live="polite">Photo <em>1</em> of 4</h1>
+<div id="choices" role="group" aria-label="Number of photos"><button aria-pressed="false">3 photos</button><button aria-pressed="true">4 photos</button></div>
+</div>
+<div class="stage">
+<div id="camera">
+<img src="/files/friends.jpg" alt="Sample holiday photo with two friends">
+<div id="timer"></div><div id="cue" aria-live="polite"></div><div id="flash"></div>
+</div>
+<div id="tray"><div class="paper" id="strip" aria-label="Your photo strip"></div></div>
+</div>
+<div id="styles" role="group" aria-label="Choose a template"></div>
+<div class="actions">
+<button id="start"><i></i><span>Start countdown</span></button>
+<button id="sound" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5Z"/><path d="M15 8q4 4 0 8 M18 4q8 8 0 16"/></svg><span>Sound on</span></button>
+</div>
+<aside><span>Interactive mockup · <a href="https://www.drevio.com/christmas-photo-booth-party-ideas" target="_blank" rel="noopener noreferrer">Sample photo</a></span><button id="enlarge">Enlarge strip</button><button id="size">Phone view</button></aside>
+</main>
+<dialog id="detail" aria-label="Full sample strip">
+ <div id="sample"></div>
+ <form method="dialog"><button>Close preview</button></form>
+</dialog>
+</div>
+<script>
+const id = name => document.getElementById(name);
+const strip = id('strip');
+function enlargeStrip(){
+ const sample=strip.cloneNode(true);
+ sample.removeAttribute('id');
+ const portrait=id('camera').querySelector('img');
+ sample.querySelectorAll('.slot').forEach((slot,index)=>{
+  if(!slot.querySelector('img')){
+   slot.style.setProperty('--pose',poses[index]);
+   slot.replaceChildren(portrait.cloneNode());
+  }
+ });
+ id('sample').replaceChildren(sample);
+ id('detail').showModal();
+}
+id('enlarge').onclick=enlargeStrip;
+strip.onclick=enlargeStrip;
+id('detail').onclick=event=>{
+ if(event.target===id('detail'))id('detail').close();
+};
+const trigger = id('start');
+const themes = [
+ ['Nordic Noel','#f5ead6','#214737','#a75047','✦'],
+ ['Candy Cane','#963443','#fff5e5','#f2aeaa','◇'],
+ ['Midnight Snow','#172f49','#eff5ff','#b5ccec','✧']
+];
+let total=4, sound=true, audio, sequence=0, state='ready';
+const poses=['none','scale(1.13) translateY(4%)','scaleX(-1)','scale(1.07)'];
+const options = [...id('choices').children];
+const delay = ms => new Promise(resolve=>setTimeout(resolve,ms));
+function setTheme(element,theme) {
+ element.style.setProperty('--bg',theme[1]);
+ element.style.setProperty('--ink',theme[2]);
+ element.style.setProperty('--accent',theme[3]);
+}
+function select(index){
+ const theme=themes[index];
+ setTheme(strip,theme);
+ strip.querySelector('small').textContent=[theme[4],theme[4],theme[4]].join(' ');
+ [...id('styles').children].forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
+}
+function next(index){
+ id('number').innerHTML='Photo <em>'+(index+1)+'</em> of '+total;
+ strip.children[index+1].classList.add('active');
+ id('camera').style.setProperty('--pose',poses[index]);
+}
+function controls(running) {
+ for(const button of [...options,...id('styles').children])button.disabled=running;
+}
+function reset(){
+ sequence++;
+ state='ready';
+ controls(false);
+ id('timer').textContent='';
+ id('cue').textContent='';
+ trigger.querySelector('span').textContent='Start countdown';
+ strip.style.aspectRatio='800/'+(86+512*total+25*(total-1)+331);
+ strip.innerHTML='<small></small>'+Array.from({length:total},(_,i)=>'<div class="slot">'+(i+1)+'</div>').join('')+'<strong>GRII GS BSD Christmas 2026</strong>';
+ options.forEach((b,i)=>b.setAttribute('aria-pressed',total===i+3));
+ select(Math.max(0,[...id('styles').children].findIndex(b=>b.getAttribute('aria-pressed')==='true')));
+ next(0);
+}
+themes.forEach((theme,i)=>{
+ const b=document.createElement('button');
+ b.innerHTML='<span class="swatch" aria-hidden="true">'+theme[4]+'</span>'+theme[0];
+ b.onclick=()=>select(i);
+ setTheme(b,theme);
+ id('styles').append(b);
+});
+options.forEach((b,i)=>b.onclick=()=>{total=i+3;reset()});
+function enableSound(){
+ try {
+  audio ??= new AudioContext();
+  audio.resume().catch(()=>{});
+ }catch{}
+}
+function shutter(){
+ if(!sound || !audio || audio.state!=='running')return;
+ for(const [offset,length,volume,hz] of [[0,.045,.38,3300],[.063,.098,.25,1450]]){
+  const source=audio.createBufferSource();
+  const buffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*length),audio.sampleRate);
+  const data=buffer.getChannelData(0);
+  for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*volume*Math.exp(-5*i/data.length);
+  source.buffer=buffer;
+  const filter=audio.createBiquadFilter();
+  filter.type='lowpass';
+  filter.frequency.value=hz;
+  source.connect(filter).connect(audio.destination);
+  source.start(audio.currentTime+offset);
+ }
+}
+id('sound').onclick=()=>{
+ sound=!sound;
+ if(sound)enableSound();
+ id('sound').setAttribute('aria-pressed',sound);
+ id('sound').querySelector('span').textContent=sound?'Sound on':'Sound off';
+};
+id('size').onclick=()=>{
+ const narrow=id('page').classList.toggle('narrow');
+ id('size').textContent=narrow?'Desktop view':'Phone view';
+};
+trigger.onclick=async()=>{
+ if(state!=='ready'){reset();return}
+ if(sound)enableSound();
+ const current=++sequence;
+ state='running';
+ controls(true);
+ trigger.querySelector('span').textContent='Stop countdown';
+ for(let i=0;i<total;i++){
+  next(i);
+  id('cue').textContent='';
+  for(let tick=3;tick>0;tick--){
+   id('timer').textContent=tick;
+   await delay(1000);
+   if(current!==sequence)return;
+  }
+  id('timer').textContent='';
+  shutter();
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches) id('flash').animate([{opacity:.87},{opacity:0}],240);
+  const slot=strip.children[i+1];
+  slot.classList.remove('active');
+  slot.style.setProperty('--pose',poses[i]);
+  slot.replaceChildren(id('camera').querySelector('img').cloneNode());
+  id('cue').textContent='Photo '+(i+1)+' captured ✓';
+  if(i+1<total){
+   await delay(1500);
+   if(current!==sequence)return;
+  }
+ }
+ state='done';
+ id('cue').textContent='All photos captured ✓';
+ trigger.querySelector('span').textContent='Try again';
+ controls(false);
+};
+reset();
+</script>
+</body>
+</html>

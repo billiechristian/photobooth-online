@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare Christmas photo booths</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e9e7e2; color: #252321; font: 500 1rem/1.4 system-ui, sans-serif; }
+    header, main, footer { width: min(96%, 1440px); margin-inline: auto; }
+    h1 { font: 600 clamp(1.55rem, 4vw, 2rem) Georgia, serif; margin: 20px 0 6px; }
+    nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25vw; }
+    a { color: inherit; display: flex; align-items: center; justify-content: space-between; min-height: 48px; gap: 8px; cursor: pointer; text-decoration: none; }
+    a:hover, a:active { text-decoration: underline; }
+    a:focus-visible { outline: 3px solid #8c2431; }
+    a:active { transform: translateY(1px); }
+    iframe { display: block; width: 100%; height: max(570px, 100svh - 160px); border: 0; }
+    footer { padding-block: 12px; font-size: .9rem; }
+    @media (max-width: 970px) {
+      nav { grid-template-columns: 100%; gap: 1rem; }
+      header, main, footer { max-width: 460px; }
+    }
+  </style>
+</head>
+<body>
+  <header><h1>Christmas photo booths</h1></header>
+  <main>
+    <nav aria-label="Full-size booths">
+      <div>
+        <a target="_blank" rel="noopener" href="http://localhost:8101/"><strong>Christmas Postcard</strong> Open 8101 ↗</a>
+        <iframe width="390" height="760" title="Christmas Postcard" allow="camera; web-share" src="http://localhost:8101/"></iframe>
+      </div>
+      <div>
+        <a target="_blank" rel="noopener" href="http://localhost:8102/"><strong>Midnight Snow</strong> Open 8102 ↗</a>
+        <iframe width="390" height="760" title="Midnight Snow" allow="camera; web-share" src="http://localhost:8102/"></iframe>
+      </div>
+      <div>
+        <a target="_blank" rel="noopener" href="http://localhost:8103/"><strong>Candy Cane</strong> Open 8103 ↗</a>
+        <iframe width="390" height="760" title="Candy Cane" allow="camera; web-share" src="http://localhost:8103/"></iframe>
+      </div>
+    </nav>
+  </main>
+  <footer>Open a booth in a new tab for the full layout. Use one camera at a time.</footer>
+</body>
+</html>

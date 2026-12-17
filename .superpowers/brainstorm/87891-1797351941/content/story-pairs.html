@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Story layouts | Christmas Photo Booth</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Booth;src:url(/files/dm-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Booth;src:url(/files/dm-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Script;src:url(/files/great-vibes-latin-400-normal.woff2)}
+@font-face{font-family:Retro;src:url(/files/lilita-one-latin-400-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1e9;color:#143d34;font:500 16px/1.4 Booth,sans-serif}
+main,header,footer{width:min(94%,1120px);margin:auto}
+header {display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 0}
+h1{font:700 clamp(1.6rem,2.5vw,2.15rem)/1.15 Georgia,serif;letter-spacing:-.035em;margin:0}
+p{margin:5px 0 0;font-size:.9rem}
+.settings{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+label{display:grid;gap:3px;font-weight:700;font-size:.83rem}
+select,button{cursor:pointer;color:inherit;font:inherit;min-height:44px}
+select{background:#fffdf7;border-radius:6px;border:1px solid #7a8478;padding:0 10px;font-size:.9rem}
+button{display:block;background:transparent;border:0;padding:0;text-align:left;min-width:0}
+button:focus-visible,select:focus-visible{outline:3px solid #97231c;outline-offset:5px}
+select:hover{border-color:#133b2f}
+button:hover strong{text-decoration:underline}
+button:active,select:active{opacity:.82}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.3vw,38px);width:min(100%,max(760px,calc((100svh - 221px)*1.6875 + 4vw)));margin:auto}
+canvas{display:block;width:100%;height:auto;aspect-ratio:9/16;box-shadow:0 3px 9px #3b2a1b1c}
+strong{display:block;font-size:1.05rem;margin-top:14px}
+button span{display:block;font-size:.88rem;margin-top:3px;color:#42574d}
+.selected canvas{outline:4px solid #165b40;outline-offset:3px}
+.selected strong::after{content:"  ✓"}
+footer{margin-top:16px;text-align:center;padding:12px 0 18px;border-top:1px solid #c9c9ba;font-size:.9rem}
+@media(max-width:730px){.cards{grid-template-columns:1fr;gap:32px;width:min(94%,360px)}header{justify-content:center} .settings{gap:8px;justify-content:center}select{padding:0 5px}.settings label{min-width:0}header p{text-align:center}h1{text-align:center}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Christmas Story layouts</h1><p>Two matching strips in one 1080 × 1920 picture.</p></div>
+  <div class="settings">
+    <label>Photos<select id="count"><option>3</option><option>4</option></select></label>
+    <label>Template<select id="template"><option>Nordic Noel</option><option>Candy Cane</option><option>Midnight Snow</option></select></label>
+    <label>Filter<select id="filter"><option>Candlelight</option><option>Retro Film</option><option>Black &amp; White</option><option>Contrast</option></select></label>
+  </div>
+</header>
+<main>
+  <div class="cards">
+    <button data-choice="A" aria-pressed="false"><canvas width="1080" height="1920" aria-label="Matching strips on a snowy Christmas postcard"></canvas><strong>A. Village postcard</strong><span>Upright prints framed by the snowy village.</span></button>
+    <button data-choice="B" aria-pressed="false"><canvas width="1080" height="1920" aria-label="Two tilted photo strips taped to evergreen paper"></canvas><strong>B. Christmas scrapbook</strong><span>Staggered prints on evergreen paper.</span></button>
+    <button data-choice="C" aria-pressed="false"><canvas width="1080" height="1920" aria-label="Two prints under a festive camera mascot"></canvas><strong>C. Candy cane booth</strong><span>Bold lettering and a Santa camera sticker.</span></button>
+  </div>
+</main>
+<footer><span role="status" id="status">Loading sample photos…</span> All three are mockups using sample photos. Your original strip stays separate.</footer>
+<script type="module">
+import { renderStrip } from '/files/strip.js';
+
+const find = id => document.getElementById(id);
+const status = find('status');
+const strip = document.createElement('canvas');
+const contexts = [...document.querySelectorAll('canvas')].map(c => c.getContext('2d'));
+const image = async name => {
+  const item = new Image();
+  item.src = '/files/' + name;
+  await item.decode();
+  return item;
+};
+const label = (ctx, message, font, color, x, y) => {
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.textAlign = 'center';
+  ctx.fillText(message, x, y);
+};
+function print(ctx, x, y, width, angle = 0, tape = false) {
+  const height = width * strip.height / strip.width;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle * Math.PI / 180);
+  ctx.shadowColor = 'rgba(26,15,6,.38)';
+  ctx.shadowOffsetY = 15;
+  ctx.shadowBlur = 25;
+  ctx.drawImage(strip, -width/2, -height/2, width, height);
+  if(tape){
+    ctx.shadowColor = 'transparent';
+    ctx.translate(0, -height/2);
+    ctx.rotate(-angle * .024);
+    ctx.fillStyle = '#f8e6bcda';
+    ctx.fillRect(-116,-35,232,70);
+    ctx.fillStyle = '#78502533';
+    for(let i=-115;i<116;i+=5) ctx.fillRect(i,-35,1,70);
+  }
+  ctx.restore();
+}
+async function setup(){
+  const [paper, camera, ...samples] = await Promise.all(['postcard.webp','candy.webp','sample-0.jpg','sample-1.jpg','sample-2.jpg'].map(image));
+  await Promise.all([document.fonts.load('140px Script'), document.fonts.load('110px Retro')]);
+  const photos = [...samples,samples[0]].map((img,i)=>{
+    const canvas=document.createElement('canvas');
+    canvas.width=640;
+    canvas.height=512;
+    const w=Math.min(img.width, img.height*1.25)*(i===3?.82:1);
+    canvas.getContext('2d').drawImage(img,(img.width-w)/2,(img.height-w*.8)/2,w,w*.8,0,0,640,512);
+    return canvas;
+  });
+  function paint(){
+    const n=Number(find('count').value);
+    renderStrip(strip, photos.slice(0,n), find('filter').value, find('template').value);
+    const [a,b,c]=contexts;
+    a.fillStyle='#ffedce';
+    a.fillRect(0,0,1080,1920);
+    a.drawImage(paper,0,0,1080,675);
+    a.drawImage(paper,0,245,paper.width,paper.height-245,0,1412,1080,508);
+    const fade=a.createLinearGradient(0,175,0,1790);
+    fade.addColorStop(0,'#ffedce00');
+    fade.addColorStop(.24,'#ffedce');
+    fade.addColorStop(.78,'#ffedce');
+    fade.addColorStop(1,'#ffedce00');
+    a.fillStyle=fade;
+    a.fillRect(0,175,1080,1615);
+    label(a,'Merry Christmas','136px Script','#9a251b',540,n===3?348:284);
+    const w=n===3?468:430;
+    for(const x of [540-w/2-16,540+w/2+16]) print(a,x,n===3?1000:1030,w);
+    b.fillStyle='#103c30';
+    b.fillRect(0,0,1080,1920);
+    b.strokeStyle='#e9c68e95';
+    b.lineWidth=3;
+    b.strokeRect(38,38,1004,1844);
+    for(const [x,y,size] of [[765,237,64],[879,301,32],[653,180,24],[171,1519,55],[258,1588,31],[87,1603,24],[996,1746,54],[864,1838,24],[508,108,37]]){
+      label(b,'✦',size+'px Georgia','#fed58f',x,y);
+    }
+    const bw=n===3?427:395;
+    print(b,298,n===3?783:844,bw,-4,true);
+    print(b,781,n===3?1006:1028,bw,4,true);
+    label(b,'Merry Christmas','121px Script','#ffefcf',545,1747);
+    c.fillStyle='#aa1926';
+    c.fillRect(0,0,1080,1920);
+    c.fillStyle='#fff1cf';
+    for(const y of [0,1850]){
+      c.fillRect(0,y,1080,70);
+      c.fillStyle='#dd3627';
+      for(let i=-70;i<1150;i+=110){
+        c.beginPath();
+        c.moveTo(i,y);c.lineTo(i+55,y);c.lineTo(i+5,y+70);c.lineTo(i-50,y+70);c.fill();
+      }
+      c.fillStyle='#fff1cf';
+    }
+    c.save();
+    c.translate(549,n===3?277:210);
+    c.rotate(-.05);
+    c.drawImage(camera,-412,-113,240,240);
+    c.shadowColor='#5e1411';
+    c.shadowOffsetY=7;
+    label(c,'Merry','100px Retro','#fff0cb',128,-12);
+    label(c,'Christmas!','111px Retro','#fff0cb',128,89);
+    c.restore();
+    const cw=n===3?484:450;
+    for(const x of [540-cw/2-14,540+cw/2+14]) print(c,x,n===3?1075:1086,cw);
+  }
+  paint();
+  for (const control of document.querySelectorAll('select')) control.onchange=paint;
+  status.textContent='Select a layout to mark your favorite.';
+  for(const button of document.querySelectorAll('button')) button.onclick=()=>{
+    window.toggleSelect(button);
+    status.textContent=button.querySelector('strong').textContent+' selected.';
+  };
+}
+setup().catch(error=>{status.textContent='Could not load the examples. Reload this page to try again.';console.error(error)});
+</script>
+</body>
+</html>
