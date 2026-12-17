@@ -21,7 +21,7 @@ const saveStatus = get('save-status');
 const strip = get('strip');
 const story = get('story');
 const formatButtons = get('formats').querySelectorAll('button');
-let format = 'strip';
+let format = 'story';
 let storyFonts;
 let filter = Object.keys(filters)[0];
 const edition = document.documentElement.dataset.design;
@@ -229,7 +229,7 @@ function openStudio() {
   get('preview').append(strip);
   strip.setAttribute('aria-label', 'Finished photo strip preview');
   show(studio);
-  selectFormat('strip');
+  selectFormat('story');
 }
 
 const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));

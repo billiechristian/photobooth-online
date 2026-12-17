@@ -166,6 +166,10 @@ async function capture(t, width, height, count) {
     assert.ok(await page.isVisible('#shoot.running'));
   }
   await page.waitForSelector('#download[href]', { timeout: 30000 });
+  assert.equal(await page.getAttribute('#formats button:first-child', 'data-format'), 'story');
+  assert.equal(await page.getAttribute('#formats [aria-pressed=true]', 'data-format'), 'story');
+  assert.ok(await page.isVisible('#story'));
+  assert.equal(await page.getAttribute('#download', 'download'), 'christmas-instagram-story.png');
   assert.equal(await page.textContent('#filters [aria-pressed=true]'), 'Candlelight');
   await checkEditor(page);
   return page;
@@ -330,6 +334,8 @@ test('mobile editor, rotation, rapid filter selection and PNG export', async t =
     }
     await page.waitForSelector('#download[href]');
     assert.notEqual(await page.getAttribute('#download', 'href'), oldUrl);
+    await page.getByRole('button', { name: 'Photo strip', exact: true }).tap();
+    await page.waitForSelector('#download[href]');
     const file = await verifyDownload(page, count);
     if (count === 3) {
       assert.equal(await page.isVisible('#share'), false);

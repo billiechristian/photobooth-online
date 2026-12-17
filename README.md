@@ -30,7 +30,7 @@ Publish `index.html`, `styles.css`, `app.js`, `strip.js`, `story.js`, `event-con
 
 ## Save your photos
 
-Choose **Photo strip** to save the original PNG. Choose **Instagram Story** to save a 1080 × 1920 Tartan Postcard PNG. Both use the photos, filter, and template shown in the editor.
+The studio opens with **Instagram Story** selected for a 1080 × 1920 Tartan Postcard PNG. Choose **Photo strip** to save the original PNG. Both use the photos, filter, and template shown in the editor.
 
 When the browser supports sharing PNG files, **Save to Photos** opens the phone's share sheet for the selected format. On iPhone, choose **Save Image** in that sheet. Check camera permission and both save actions on an iPhone using the published HTTPS URL.
 
