@@ -145,8 +145,14 @@ body:has(#welcome[hidden]) .masthead { padding-top: 1rem; }
 .save-actions > * { min-height: 54px; }
 @media (max-width: 649px) {
   .studio-layout { gap: 1rem; margin-top: 1rem; }
-  .preview { padding: .65rem; }
-  .preview canvas { height: min(38svh, 380px); }
+  .preview {
+    width: min(100%, 45svh);
+    aspect-ratio: 9 / 16;
+    justify-self: center;
+    padding: .4rem;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .preview canvas { width: 100%; height: 100%; object-fit: contain; }
   .controls { text-align: center; }
   .controls .options, .save-actions { justify-content: center; }
   .controls .options { gap: .35rem; margin-bottom: .8rem; }
@@ -154,6 +160,25 @@ body:has(#welcome[hidden]) .masthead { padding-top: 1rem; }
   h2 { margin-bottom: .35rem; }
   #capture .count-picker button { padding: .25rem .45rem; }
   #capture .capture-actions .primary { padding-inline: .8rem; }
+}
+@media (max-width: 649px) and (orientation: portrait) {
+  #capture {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(3rem, 15vw, 5rem);
+    grid-template-areas: "heading heading" "camera camera" "frames strip"
+                         "actions actions" "status status" "back back";
+    gap: .5rem;
+    max-width: none;
+  }
+  .capture-header { grid-area: heading; }
+  .stage { display: contents; }
+  .viewfinder { grid-area: camera; }
+  .tray { grid-area: strip; min-height: clamp(5.5rem, 13svh, 8rem); }
+  .template-options { grid-area: frames; }
+  .template-options button { min-width: 0; flex-direction: column; }
+  .capture-actions { grid-area: actions; margin: 0; }
+  #camera-status { grid-area: status; }
+  #back { grid-area: back; justify-self: center; }
 }
 @media (max-width: 365px) {
   .capture-header { flex-direction: column; }

@@ -157,7 +157,12 @@ async function capture(t, width, height, count) {
     const view = await page.locator('.viewfinder').boundingBox();
     const tray = await page.locator('.tray').boundingBox();
     assert.ok(Math.abs(view.width / view.height - 1.25) < .001);
-    assert.ok(view.x + view.width < tray.x);
+    if (size.height > size.width) {
+      assert.ok(view.width >= size.width * .92);
+      assert.ok(view.y + view.height <= tray.y);
+    } else {
+      assert.ok(view.x + view.width < tray.x);
+    }
     assert.equal(await page.textContent('#total'), String(count));
     assert.equal(await page.textContent('#capture-templates [aria-pressed=true]'), 'Candy Cane');
     assert.ok(await page.isVisible('#shoot.running'));
@@ -255,6 +260,9 @@ async function verifyStory(page, originalFile, count) {
   await page.waitForSelector('#download[href]');
   assert.ok(await page.isHidden('#strip'));
   assert.ok(await page.isVisible('#story'));
+  const preview = await page.locator('#preview').boundingBox();
+  assert.ok(Math.abs(preview.width / preview.height - 9 / 16) < .002);
+  assert.ok(preview.height >= page.viewportSize().height * .7);
   assert.equal(await page.getByRole('group', { name: 'Story theme' }).count(), 0);
   await checkLayout(page);
   await checkAccessibility(page);
