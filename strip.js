@@ -9,9 +9,8 @@ const footer = 331;
 
 export const filters = {
   Candlelight: { saturation: .87, gain: [1.12, 1.04, .87], lift: [12, 6, 1] },
-  'Retro Film': { saturation: .84, gain: [.98, 1, .90], lift: [12, 9, 17] },
-  'Black & White': { saturation: 0, gain: [1, 1, 1], lift: [0, 0, 0] },
-  Contrast: { saturation: 1, gain: [1.25, 1.25, 1.25], lift: [-32, -32, -32] }
+  Contrast: { saturation: 1, gain: [1.25, 1.25, 1.25], lift: [-32, -32, -32] },
+  'Silver Gelatin': { saturation: 0, gain: [1.12, 1.12, 1.12], lift: [-10, -10, -10] }
 };
 
 export const templates = {

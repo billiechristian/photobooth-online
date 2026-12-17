@@ -41,7 +41,7 @@ test('edition defaults to Christmas Postcard while explicit previews still load'
   }
 });
 
-const filterNames = ['Candlelight', 'Retro Film', 'Black & White', 'Contrast'];
+const filterNames = ['Candlelight', 'Contrast', 'Silver Gelatin'];
 
 test('filters transform only the photos and leave the source intact', async t => {
   const page = await booth(t);
@@ -63,7 +63,7 @@ test('filters transform only the photos and leave the source intact', async t =>
     return { keys, samples, original: rgb(source) };
   });
   assert.deepEqual(keys, filterNames);
-  assert.deepEqual(samples, [[141, 90, 41], [124, 90, 60], [86, 86, 86], [118, 68, 18]]);
+  assert.deepEqual(samples, [[141, 90, 41], [118, 68, 18], [86, 86, 86]]);
   assert.deepEqual(original, [120, 80, 40]);
 });
 
@@ -101,9 +101,7 @@ async function checkEditor(page) {
   assert.deepEqual(await buttons.allTextContents(), filterNames);
   const rects = await buttons.evaluateAll(items => items.map(e => e.getBoundingClientRect().toJSON()));
   assert.equal(rects[0].top, rects[1].top);
-  assert.ok(rects[2].top > rects[0].bottom);
-  assert.equal(rects[2].top, rects[3].top);
-  assert.equal(rects[0].left, rects[2].left);
+  assert.equal(rects[1].top, rects[2].top);
   await checkLayout(page);
 }
 
@@ -291,7 +289,7 @@ async function verifyStory(page, originalFile, count) {
   const midnight = await downloadPng(page, '#story');
   assert.ok(!contrast.file.equals(midnight.file));
   await page.locator('#templates').getByText('Nordic Noel').tap();
-  await page.locator('#filters').getByText('Black & White').tap();
+  await page.locator('#filters').getByText('Silver Gelatin').tap();
   await page.waitForSelector('#download[href]');
 
   if (count === 4) {
@@ -326,7 +324,7 @@ test('mobile editor, rotation, rapid filter selection and PNG export', async t =
     }
     await page.waitForSelector('#download[href]');
     const oldUrl = await page.getAttribute('#download', 'href');
-    for (const label of ['Retro Film', 'Contrast', 'Black & White']) {
+    for (const label of ['Silver Gelatin', 'Contrast', 'Silver Gelatin']) {
       await page.locator('#filters').getByText(label).tap();
       assert.equal(await page.textContent('#filters [aria-pressed=true]'), label);
     }

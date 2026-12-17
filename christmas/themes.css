@@ -136,7 +136,7 @@ body:has(#welcome[hidden]) .masthead { padding-top: 1rem; }
 #shoot::before { border-color: var(--paper); background: var(--paper); outline-color: var(--paper); outline-offset: 2px; }
 #camera-status { margin: .8rem auto; max-width: 32rem; }
 .controls .options button { padding-inline: .75rem; }
-#filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 #formats { display: flex; flex-wrap: wrap; gap: 8px; }
 #retake { margin-top: .5rem; }
 #studio h1 { margin-bottom: 0; }

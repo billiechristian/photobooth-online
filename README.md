@@ -2,7 +2,7 @@
 
 Guests choose three or four photos and a template before starting the countdown. Each shot fills the strip beside the camera. A shutter click and brief flash mark each capture, with a 1.5-second pause before the next countdown. Guests can switch sound off and change the template after capture.
 
-The editor starts with **Candlelight**. Choose **Retro Film** for muted colors and warm highlights inspired by Fujifilm, **Black & White** for monochrome photos, or **Contrast** for deeper shadows and brighter highlights. Filters leave the frame and event text in color. The browser builds the finished PNG on the device.
+The editor starts with **Candlelight**. Choose **Contrast** for deeper shadows and brighter highlights or **Silver Gelatin** for a higher-contrast monochrome portrait. Filters leave the frame and event text in color. The browser builds the finished PNG on the device.
 
 ## Preview locally
 
