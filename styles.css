@@ -90,7 +90,7 @@ main:has(#capture:not([hidden])) { width: 94%; padding: clamp(1rem, 3vh, 2rem) 0
 .count-picker [aria-pressed="true"] { background: var(--green); color: white; }
 .stage { display: grid; grid-template-columns: minmax(0, 1fr) 24%; gap: min(3vw, 1.5rem); margin: 1.3rem auto; }
 .viewfinder { position: relative; background: #132923; border-radius: 1rem; overflow: hidden; aspect-ratio: 5/4; }
-video { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; transform: scaleX(-1); }
+video { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; }
 .viewfinder::after {
   content: "";
   position: absolute;

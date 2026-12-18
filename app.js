@@ -122,8 +122,6 @@ function takePhoto() {
   photo.width = photoWidth;
   photo.height = photoHeight;
   const context = photo.getContext('2d');
-  context.translate(photo.width, 0);
-  context.scale(-1, 1);
   context.drawImage(video, (video.videoWidth - width) / 2, (video.videoHeight - height) / 2,
     width, height, 0, 0, photo.width, photo.height);
   photos.push(photo);
